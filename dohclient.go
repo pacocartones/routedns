@@ -405,9 +405,7 @@ func dohQuicTransport(endpoint string, opt DoHClientOptions) (http.RoundTripper,
 
 	// enable TLS session caching for session resumption and 0-RTT
 	tlsConfig.ClientSessionCache = tls.NewLRUClientSessionCache(100)
-	if tlsConfig.ServerName == "" {
-		tlsConfig.ServerName = u.Hostname()
-	}
+	tlsConfig.ServerName = u.Hostname()
 
 	quicConfig := &quic.Config{
 		TokenStore: quic.NewLRUTokenStore(10, 10),

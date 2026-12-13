@@ -74,9 +74,7 @@ func NewDoTClient(id, endpoint string, opt DoTClientOptions) (*DoTClient, error)
 		if err != nil {
 			return nil, fmt.Errorf("failed to parse dot endpoint '%s': %w", endpoint, err)
 		}
-		if client.TLSConfig.ServerName == "" {
-			client.TLSConfig.ServerName = host
-		}
+		client.TLSConfig.ServerName = host
 		endpoint = net.JoinHostPort(opt.BootstrapAddr, port)
 	}
 	return &DoTClient{
